@@ -6,6 +6,7 @@
   background:var(--card);color:var(--ink);box-shadow:var(--shadow);
   transition:border-color .18s,box-shadow .18s;
 }
+.cheese-promo__media{display:block;min-width:0;align-self:center}
 .cheese-promo__image{display:block;width:100%;height:auto;align-self:center}
 .cheese-promo__copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:17px;padding:22px}
 .cheese-promo__title{font-size:clamp(18px,1.8vw,25px);font-weight:650;line-height:1.25;letter-spacing:-.025em;max-width:240px}
