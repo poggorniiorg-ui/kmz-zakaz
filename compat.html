@@ -996,7 +996,7 @@ body,button,input,textarea,select,h1,h2,h3,h4,b,strong,small,span,a,p,.dday b,.p
 
 </style>
 <style>.kmz-privacy-note{font-size:13px;line-height:1.5;color:var(--ink2,#4A5669);margin:14px 0}.kmz-privacy-note a,.catalog-footer a{color:var(--acc,#2350E6);text-decoration:underline;text-underline-offset:3px}</style>
-<link rel="stylesheet" href="плашка_новинок.css?v=20261202-speed">
+<link rel="stylesheet" href="плашка_новинок.css?v=20261203-android-blue">
 <link rel="stylesheet" href="документы.css">
 </head>
 <body>
@@ -1022,8 +1022,21 @@ body,button,input,textarea,select,h1,h2,h3,h4,b,strong,small,span,a,p,.dday b,.p
       <div id="conflict-warning" class="notice warning" role="alert" hidden>Данные изменены в другой вкладке. <button data-action="reload-state">Загрузить изменения</button></div>
       <div id="catalog-update" class="notice" role="status" hidden>Доступен обновлённый каталог. <button data-action="apply-update">Применить обновление</button></div>
       <div class="cutbar" id="cutbar" hidden></div><section class="promo-carousel" aria-label="Новинки" aria-roledescription="карусель">
-        <button class="cheese-promo" type="button" data-action="category" data-category="sguschenka" aria-label="Посмотреть сгущённое молоко">
-          <picture class="cheese-promo__media"><source type="image/webp" srcset="img/Новинки_сгущенка_720.webp 720w, img/Новинки_сгущенка_1080.webp 1080w, img/Новинки_сгущенка_1536.webp 1536w" sizes="(max-width: 760px) calc(100vw - 32px), 720px"><img class="cheese-promo__image" src="img/novinki-sguschenka.webp" width="1983" height="793" alt="Новинки Рогачев" fetchpriority="high" decoding="async"></picture>
+        <a class="cheese-promo android-promo" data-duration-ms="5000" href="загрузка/KMZ1-Zayavki-1.5.apk" download
+           aria-label="Скачать приложение КМЗ для Android">
+          <picture class="cheese-promo__media">
+            <source type="image/webp"
+                    srcset="img/novinki-android-720.webp 720w, img/novinki-android-1080.webp 1080w, img/novinki-android-1536.webp 1536w"
+                    sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) 55vw, 720px">
+            <img class="cheese-promo__image" src="img/novinki-android-720.jpg" width="1983" height="793"
+                 alt="Каталог и оформление заявок в телефоне. Напоминания о заявках." fetchpriority="high" decoding="async">
+          </picture>
+          <span class="cheese-promo__copy">
+            <span class="cheese-promo__link">Скачать <span data-icon="download" aria-hidden="true"></span></span>
+          </span>
+        </a>
+        <button hidden class="cheese-promo" type="button" data-action="category" data-category="sguschenka" aria-label="Посмотреть сгущённое молоко">
+          <picture class="cheese-promo__media"><source type="image/webp" data-srcset="img/Новинки_сгущенка_720.webp 720w, img/Новинки_сгущенка_1080.webp 1080w, img/Новинки_сгущенка_1536.webp 1536w" sizes="(max-width: 760px) calc(100vw - 32px), 720px"><img class="cheese-promo__image" data-src="img/novinki-sguschenka.webp" width="1983" height="793" alt="Новинки Рогачев" fetchpriority="low" decoding="async"></picture>
           <span class="cheese-promo__copy"><span class="cheese-promo__title">Сгущённое молоко «Рогачев»</span><span class="cheese-promo__link">Смотреть сгущёнку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </button>
         <button hidden class="cheese-promo" type="button" data-action="category" data-category="tverdye" aria-label="Новинки — перейти в категорию Сыр твёрдый">
@@ -1206,7 +1219,7 @@ document.addEventListener('click',function(e){var t=e.target;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!lb.hidden)lbClose();else if(!dr.hidden)close();}});
 })();</script>
 
-<script src="promo-carousel.js?v=20261202-speed"></script>
+<script src="promo-carousel.js?v=20261202-android"></script>
 <script src="документы.js"></script>
 </body>
 </html>

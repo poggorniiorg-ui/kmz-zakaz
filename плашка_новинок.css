@@ -12,8 +12,21 @@
 .cheese-promo__title{font-size:clamp(18px,1.8vw,25px);font-weight:650;line-height:1.25;letter-spacing:-.025em;max-width:240px}
 .cheese-promo__link{display:inline-flex;align-items:center;gap:8px;color:var(--acc);font-size:14px;line-height:1.35;font-weight:650}
 .cheese-promo__link svg{width:18px;height:18px;flex:none}
+.android-promo{
+  background:linear-gradient(90deg,#01164f 0%,#011f82 42%,#0135b8 83%,#002d9d 100%);
+  text-decoration:none;
+}
+.android-promo .cheese-promo__copy{align-items:center;justify-content:center}
+.android-promo .cheese-promo__link{
+  min-height:30px;padding:0 14px;border-radius:9px;
+  background:#dce9ff;color:#102e73;
+}
+.android-promo .cheese-promo__link [data-icon]{display:inline-flex;flex:none}
 .cheese-promo:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-@media(hover:hover){.cheese-promo:hover{border-color:var(--acc);box-shadow:0 7px 26px -16px var(--acc)}}
+@media(hover:hover){
+  .cheese-promo:hover{border-color:var(--acc);box-shadow:0 7px 26px -16px var(--acc)}
+  .android-promo:hover .cheese-promo__link{background:#f1f6ff}
+}
 @media(max-width:760px){
   .cheese-promo{display:block;margin-bottom:12px;border-radius:16px}
   .cheese-promo__copy{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;min-height:44px}
@@ -22,6 +35,7 @@
   .cheese-promo__link svg{width:16px;height:16px}
 }
 @media(max-width:359px){.cheese-promo__title{max-width:122px}.cheese-promo__copy{padding:9px 11px}}
+@media(max-width:760px){.android-promo .cheese-promo__copy{padding-block:7px}}
 html[data-font=large] .cheese-promo__link{font-size:16px}
 @media(max-width:760px){html[data-font=large] .cheese-promo__copy{flex-wrap:wrap}html[data-font=large] .cheese-promo__title{font-size:14px}html[data-font=large] .cheese-promo__link{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.cheese-promo{transition:none}}
@@ -31,6 +45,11 @@ html[data-font=large] .cheese-promo__link{font-size:16px}
 .promo-carousel .cheese-promo{grid-area:1/1;margin:0}
 .promo-carousel .cheese-promo[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
 .promo-carousel .cheese-promo__image{width:100%;aspect-ratio:1983/793;object-fit:contain}
-@media(max-width:760px){.promo-carousel{margin-bottom:12px}.promo-carousel .cheese-promo[hidden]{display:block!important}}
+@media(max-width:760px){
+  .promo-carousel{margin-bottom:12px}
+  .promo-carousel .cheese-promo[hidden]{display:block!important}
+  .promo-carousel .android-promo{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .promo-carousel .android-promo[hidden]{display:grid!important}
+}
 @media(prefers-reduced-motion:no-preference){.promo-carousel .cheese-promo:not([hidden]){animation:promo-appear .28s ease-out}
   @keyframes promo-appear{from{opacity:.68}to{opacity:1}}}

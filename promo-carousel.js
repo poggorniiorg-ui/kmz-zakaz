@@ -63,7 +63,8 @@
   function schedule() {
     window.clearTimeout(timer);
     if (document.hidden || keyboardFocus || touchStart || slides.length < 2) return;
-    timer = window.setTimeout(function () { move(1, false); }, 3000);
+    var duration = Number(slides[current].getAttribute('data-duration-ms')) || 3000;
+    timer = window.setTimeout(function () { move(1, false); }, duration);
   }
 
   function show(index, focus) {
