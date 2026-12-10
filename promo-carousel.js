@@ -4,6 +4,8 @@
   var carousel = document.querySelector('.promo-carousel');
   if (!carousel) return;
 
+  var install = window.KMZPhone && carousel.querySelector('.android-promo');
+  if (install) install.remove();
   var slides = carousel.querySelectorAll('.cheese-promo');
   if (!slides.length) return;
 
