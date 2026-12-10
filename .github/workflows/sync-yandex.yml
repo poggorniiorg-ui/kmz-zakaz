@@ -1,0 +1,32 @@
+name: Sync order site to Yandex
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: kmz-zakaz-yandex
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && github.repository == 'poggorniiorg-ui/kmz-zakaz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out the latest main revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Publish and verify Yandex copy
+        env:
+          YANDEX_ACCOUNT_ID: ajevhht5un4ehjk40h5b
+        run: python3 .github/scripts/sync_yandex.py
