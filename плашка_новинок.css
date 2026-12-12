@@ -22,8 +22,6 @@
 .news-dots button{height:32px;width:26px;display:grid;place-items:center}
 .news-dots button:before{content:"";height:7px;width:7px;background:var(--line);background:color-mix(in srgb,var(--mute) 46%,var(--card));border-radius:10px;transition:width .18s}
 .news-dots button[aria-pressed=true]:before{background:var(--acc);width:20px}
-.showcase.no-app .cheese-promo{grid-template-columns:min(50%,410px) 1fr}
-.showcase.no-app .news-dots{left:calc(min(50%,410px) + 14px)}
 .news-folded .news-toggle{position:static;padding:0 14px;width:100%;min-height:42px;height:100%;justify-content:space-between;gap:7px}
 .news-folded .news-toggle svg{transform:none}
 .showcase.news-folded .news-caption{display:inline;font-size:15px;font-weight:700;color:var(--head)}
@@ -120,6 +118,25 @@
 @media(prefers-reduced-motion:no-preference){
   .cheese-promo:not([hidden]){animation:promo-appear .32s ease-out}
   @keyframes promo-appear{from{opacity:.68}to{opacity:1}}
+}
+/* В Android нет блока установки. Высоту баннера задаёт полное фото формата 5:2. */
+.showcase.no-app{--app-photo:min(63%, calc(100% - 120px), 360px)}
+.showcase.no-app .promo-carousel,.showcase.no-app .cheese-promo{height:auto}
+.showcase.no-app .cheese-promo{grid-template-columns:var(--app-photo) minmax(0,1fr);min-height:0}
+.showcase.no-app .cheese-promo__media{display:block;align-self:center}
+.showcase.no-app .cheese-promo__image{position:static;width:100%;height:auto;aspect-ratio:5/2;object-fit:contain;object-position:center}
+.showcase.no-app .news-dots{left:calc(var(--app-photo) + 14px)}
+@media(min-width:651px){
+  .showcase.no-app .cheese-promo__copy{padding-right:44px}
+}
+@media(max-width:650px){
+  .showcase.no-app .cheese-promo__copy{padding:12px 0 28px 10px;gap:4px}
+  .showcase.no-app .news-dots{left:calc(var(--app-photo) + 5px)}
+}
+@media(max-width:371px){
+  .showcase.no-app .cheese-promo__copy{padding:5px 0 26px 8px;gap:3px}
+  .showcase.no-app .news-dots{left:calc(var(--app-photo) + 2px)}
+  .showcase.no-app .news-dots button{height:24px}
 }
 /* Дата и единый график. */
 .content-wrap .page-intro{margin-bottom:14px}
