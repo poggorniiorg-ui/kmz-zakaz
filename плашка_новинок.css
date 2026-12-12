@@ -1,55 +1,318 @@
-/* Плашка перед доставкой: исходное фото целиком, вся карточка ведет к сырам. */
-.cheese-promo{
-  display:grid;grid-template-columns:minmax(0,2.6fr) minmax(190px,1fr);
-  align-items:stretch;width:100%;padding:0;margin:0 0 18px;overflow:hidden;
-  text-align:left;border:1px solid var(--line);border-radius:20px;
-  background:var(--card);color:var(--ink);box-shadow:var(--shadow);
-  transition:border-color .18s,box-shadow .18s;
+/* Витрина и загрузка приложения. */
+.showcase{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(14px,1.85vw,28px);margin-bottom:14px;--banner:clamp(128px,10.8vw,165px)}
+.exchange-mode .showcase,.showcase [hidden]{display:none!important}
+.showcase .news-caption,.showcase .news-short,.app-intro .app-mobile{display:none}
+.showcase.no-app{grid-template-columns:minmax(0,1fr)}
+.news-panel,.app-install{min-width:0;border-radius:20px;position:relative;overflow:hidden;box-shadow:var(--sh1,var(--shadow))}
+.news-panel{background:var(--card);border:1px solid var(--line)}
+.promo-carousel{height:100%;touch-action:pan-y}
+.cheese-promo{display:grid;width:100%;height:100%;min-height:var(--banner);grid-template-columns:minmax(0,58fr) minmax(0,42fr);text-align:left;color:var(--head);background:var(--card);padding:0}
+.cheese-promo__media{min-width:0;position:relative}
+.cheese-promo__image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.cheese-promo__copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;padding:17px 33px 35px 22px}
+.cheese-promo__title{font-size:clamp(17px,1.35vw,21px);font-weight:750;line-height:1.18;letter-spacing:-.035em}
+.cheese-promo__link{display:inline-flex;align-items:center;gap:7px;color:var(--acc);font-weight:650;line-height:1.25;font-size:14px}
+.cheese-promo__link svg{width:18px;height:18px;transition:transform .18s}
+.cheese-promo:hover .cheese-promo__link svg{transform:translateX(3px)}
+.news-toggle{position:absolute;z-index:2;top:2px;right:2px;color:var(--ink2);width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.news-toggle [data-icon]{display:grid;place-items:center;background:var(--soft);border-radius:50%;width:28px;height:28px}
+.news-toggle svg{width:22px;height:22px;transform:rotate(180deg);stroke-width:2.35}
+.news-toggle:hover{color:var(--acc)}
+.news-dots{display:flex;position:absolute;bottom:4px;left:calc(58% + 14px);gap:0}
+.news-dots button{height:32px;width:26px;display:grid;place-items:center}
+.news-dots button:before{content:"";height:7px;width:7px;background:var(--line);background:color-mix(in srgb,var(--mute) 46%,var(--card));border-radius:10px;transition:width .18s}
+.news-dots button[aria-pressed=true]:before{background:var(--acc);width:20px}
+.showcase.no-app .cheese-promo{grid-template-columns:min(50%,410px) 1fr}
+.showcase.no-app .news-dots{left:calc(min(50%,410px) + 14px)}
+.news-folded .news-toggle{position:static;padding:0 14px;width:100%;min-height:42px;height:100%;justify-content:space-between;gap:7px}
+.news-folded .news-toggle svg{transform:none}
+.showcase.news-folded .news-caption{display:inline;font-size:15px;font-weight:700;color:var(--head)}
+.news-folded .news-panel{border-radius:14px}
+.app-install{display:flex;flex-direction:column;justify-content:center;gap:13px;padding:14px 18px;background:radial-gradient(ellipse at 100% 110%,#437af8 0%,transparent 65%),linear-gradient(106deg,#0c2e95,#1e51dc);color:white}
+.app-intro,.app-links,.app-links a{display:flex;align-items:center}
+.app-intro{gap:12px}
+.app-intro img{width:46px;height:46px;border-radius:13px;box-shadow:0 4px 15px #00194d47,0 0 0 1px #ffffff36}
+.app-intro b,.app-intro small{display:block}
+.app-intro b{color:white;font-size:18px;font-weight:750;letter-spacing:-.03em;line-height:1.2}
+.app-intro small{font-size:13px;line-height:1.28;color:#e0eaff;letter-spacing:.01em;margin-top:3px}
+.app-links{gap:9px}
+.app-links a{justify-content:center;gap:7px;min-height:44px;flex:1;border-radius:12px;padding:6px 9px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.018em;white-space:nowrap;transition:background .18s}
+.app-links a:focus-visible{outline:3px solid #ffd480;outline-offset:2px}
+.app-links .store-link{background:#fff;color:#102651;font-size:16px}
+.store-link:hover{background:#ecf4ff}
+.app-links .apk-link{background:#ffffff17;border:1px solid #ffffff70;color:white}
+.apk-link:hover{background:#ffffff32}
+.apk-link svg{width:19px;height:19px;stroke-width:2.15}
+.apk-link [data-icon]{display:grid;place-items:center}
+@media(min-width:961px){
+  .news-folded:not(.no-app){grid-template-columns:1fr minmax(490px,2fr);gap:14px}
+  .news-folded .app-install{flex-direction:row;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:15px}
+  .news-folded .app-intro img{width:36px;height:36px;border-radius:10px}
+  .news-folded .app-intro b{font-size:15px}
+  .news-folded .app-intro small{font-size:12px}
 }
-.cheese-promo__media{display:block;min-width:0;align-self:center}
-.cheese-promo__image{display:block;width:100%;height:auto;align-self:center}
-.cheese-promo__copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:17px;padding:22px}
-.cheese-promo__title{font-size:clamp(18px,1.8vw,25px);font-weight:650;line-height:1.25;letter-spacing:-.025em;max-width:240px}
-.cheese-promo__link{display:inline-flex;align-items:center;gap:8px;color:var(--acc);font-size:14px;line-height:1.35;font-weight:650}
-.cheese-promo__link svg{width:18px;height:18px;flex:none}
-.android-promo{
-  background:linear-gradient(90deg,#01164f 0%,#011f82 42%,#0135b8 83%,#002d9d 100%);
-  text-decoration:none;
+@media(min-width:961px) and (max-width:1240px){
+  .showcase:not(.news-folded):not(.no-app){grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+  .app-install{padding:14px}
+  .showcase .news-title{display:none}
+  .showcase .news-short{display:block}
+  .cheese-promo__copy{padding-left:14px;padding-right:12px;padding-top:24px}
+  .news-dots{left:calc(58% + 6px)}
 }
-.android-promo .cheese-promo__copy{align-items:center;justify-content:center}
-.android-promo .cheese-promo__link{
-  min-height:30px;padding:0 14px;border-radius:9px;
-  background:#dce9ff;color:#102e73;
+@media(max-width:960px){
+  .showcase{grid-template-columns:minmax(0,1fr);gap:10px;--banner:clamp(90px,22.75vw,140px);margin-bottom:10px}
+  .app-install{grid-row:1;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:16px}
+  .app-intro{gap:8px}
+  .app-intro img{height:38px;width:38px;border-radius:11px}
+  .app-intro b{font-size:16px}
+  .app-intro small{font-size:12px}
+  .app-links{gap:7px}
+  .app-links a{padding:6px 12px;flex:auto;gap:5px}
+  .news-panel{border-radius:16px}
 }
-.android-promo .cheese-promo__link [data-icon]{display:inline-flex;flex:none}
-.cheese-promo:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-@media(hover:hover){
-  .cheese-promo:hover{border-color:var(--acc);box-shadow:0 7px 26px -16px var(--acc)}
-  .android-promo:hover .cheese-promo__link{background:#f1f6ff}
+@media(min-width:651px) and (max-width:960px), (min-width:1241px) {
+  .showcase{--photo-width:min(58%,calc(var(--banner) * 2.51))}
+  .showcase .cheese-promo{grid-template-columns:var(--photo-width) 1fr}
+  .showcase .news-dots{left:calc(var(--photo-width) + 14px)}
+}
+@media(max-width:650px){
+  .showcase .news-title,.app-intro .app-wide{display:none}
+  .app-intro .app-mobile{display:block}
+  .showcase .news-short{display:block}
+  .app-install{padding:9px 10px}
+  .app-intro b{font-size:14px}
+  .app-intro small{font-size:11.5px;margin-top:1px}
+  .app-links .store-link{font-size:14px}
+  .app-links a{font-size:13px;min-height:42px;padding:5px 10px;border-radius:11px}
+  .app-links img{height:20px;width:20px}
+  .app-links svg{height:17px;width:17px}
+  .showcase .cheese-promo{grid-template-columns:60% 40%}
+  .cheese-promo__copy{padding:16px 0 26px 12px;gap:5px}
+  .cheese-promo__title{font-size:15px;letter-spacing:-.025em}
+  .cheese-promo__link{font-size:12px;gap:4px}
+  .cheese-promo__link svg{width:15px;height:15px}
+  .showcase .news-dots{bottom:0;left:calc(60% + 5px)}
+  .news-dots button{height:28px;width:24px}
+  .news-dots button:before{height:6px;width:6px}
+  .news-dots button[aria-pressed=true]:before{width:16px}
+  .news-toggle{top:0;right:0;width:33px;height:33px}
+  .news-toggle [data-icon]{width:24px;height:24px}
+  .news-toggle svg{width:19px;height:19px}
+}
+@media(max-width:478px){
+  .app-install{padding:8px}
+  .app-links a{padding-inline:11px}
+}
+@media(max-width:396px){
+  .app-links a{padding-inline:8px}
+  .app-intro img{width:33px;height:33px}
+  .cheese-promo__copy{padding-top:23px;padding-left:9px}
+  .cheese-promo__title{font-size:14px}
+}
+@media(max-width:371px){
+  .app-intro img{display:none}
+  .app-intro b{font-size:13px}
+  .app-links a{padding-inline:7px}
+  .cheese-promo__copy{padding-left:7px;padding-top:26px}
+  .cheese-promo__title{font-size:13px}
+  .cheese-promo__link{font-size:11.5px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cheese-promo:not([hidden]){animation:promo-appear .32s ease-out}
+  @keyframes promo-appear{from{opacity:.68}to{opacity:1}}
+}
+/* Дата и единый график. */
+.content-wrap .page-intro{margin-bottom:14px}
+.page-intro .delivery{display:flex;align-items:center;flex-wrap:nowrap;padding:12px 16px!important;gap:13px!important;margin-top:0;border-radius:18px!important}
+.page-intro .delivery .dday{width:48px!important;height:54px!important;flex:none;border-radius:12px!important}
+.page-intro .delivery .dday small{color:#fff!important;letter-spacing:.05em!important}
+.delivery .dweek{margin-left:auto;flex:0 0 auto;padding:0;border:0}
+.delivery .dw-d{min-width:72px;height:48px;border-radius:12px}
+.delivery .dw-d i{font-size:11px;font-weight:550;color:var(--ink2)}
+.delivery .dw-d.ex:not(.on) i{color:var(--ok)}
+.delivery .dw-d.on i{color:var(--acc-ink)}
+@media(max-width:760px){
+  .content-wrap .page-intro{margin-bottom:10px}
+  .page-intro .delivery{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px 10px!important;padding:10px 11px!important;border-radius:16px!important}
+  .page-intro .delivery .dday{width:40px!important;height:46px!important;border-radius:10px!important}
+  .page-intro .delivery .dday small{font-size:8.5px!important}
+  .page-intro .delivery .dday b{font-size:21px!important}
+  .page-intro .delivery .dweek{grid-column:1/-1;margin:0;display:block;border:0;padding:0}
+  .delivery>div:not(.dweek)>small{font-size:9.5px;line-height:1.1;letter-spacing:.06em!important}
+  .page-intro .delivery #delivery-date{font-size:16px!important;line-height:1.25;margin:1px 0}
+  .page-intro .delivery #delivery-deadline{font-size:12.5px!important;line-height:1.28;gap:5px;margin-top:2px}
+  .page-intro .delivery .dw-days{display:flex;gap:5px}
+  .page-intro .delivery .dw-d{min-width:0;flex-direction:row;flex:1;gap:5px;height:26px;border-radius:8px;padding:2px}
+  .page-intro .delivery .dw-d b{font-size:11.5px;letter-spacing:0}
+  .page-intro .delivery .dw-d i{margin:0;font-size:11px;letter-spacing:-.02em}
+  .page-intro .delivery .dw-d:nth-child(2){flex:1.16}
+  html[data-font=large] .page-intro .delivery #delivery-date{font-size:18px!important}
+  html[data-font=large] .page-intro .delivery #delivery-deadline{font-size:14px!important}
+}
+@media(max-width:370px){
+  .page-intro .delivery .dw-d{gap:3px}
+  .page-intro .delivery .dw-d i{font-size:10px}
+  .page-intro .delivery .dw-d b{font-size:10px}
+}
+/* В каталоге на узком экране закреплен только поиск. */
+.catalog .catalog-tools{display:contents}
+.catalog .mode-tabs{margin-bottom:2px}
+.catalog .search-row{position:sticky;z-index:12;top:0;padding:8px 0;background:var(--bg);isolation:isolate}
+.catalog .search-row .sugg{overflow-y:auto;max-height:min(55vh,420px);overscroll-behavior:contain}
+.catalog #category-name,.catalog #products{scroll-margin-top:68px}
+.catalog .mobile-categories{margin-top:1px}
+.catalog .list-heading{margin-top:9px}
+.catalog .product-group>.group-label{top:66px;margin-top:9px}
+@media(max-width:760px){
+  .catalog .product-group>.group-label{top:64px;margin-top:4px;margin-bottom:8px;padding-block:8px}
+  .catalog .list-heading{margin-bottom:0}
+  .catalog .search input{font-size:16px!important}
+  .catalog .search-row .search{height:48px}
+  .catalog .search-row .favorite-filter{width:48px;height:48px}
+  .catalog .search-row .sugg{left:-4px;right:-58px}
+  .content-wrap{padding-top:12px}
+}
+/* Информация о товаре и одинаковые строки управления в каждом ряду. */
+#products .product-name{font-size:16.5px!important;font-weight:680!important;line-height:1.35!important;letter-spacing:-.016em!important;text-wrap:pretty}
+.product-name .spec-fat,.product-name .spec-pack{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:780;color:var(--acc)}
+.product-name .spec-pack{color:var(--head);background:var(--acc-soft);padding:0 3px;border-radius:5px}
+.exchange-mode .product-name .spec-fat{color:var(--ex)}
+.exchange-mode .product-name .spec-pack{background:var(--ex-soft)}
+#products .product.selected{background:#eaf1ff!important;background:color-mix(in srgb,var(--acc) 9%,var(--card))!important}
+html[data-theme=dark] #products .product.selected{background:#233765!important;background:color-mix(in srgb,var(--acc) 16%,var(--card))!important}
+body.exchange-mode #products .product.selected{background:var(--ex-soft)!important;background:color-mix(in srgb,var(--ex) 11%,var(--card))!important}
+#products .product.selected .product-meta>span{background:var(--card)}
+#products .product .quantity-note{line-height:1.3;overflow-wrap:anywhere}
+@supports(grid-template-rows:subgrid){
+  #products .product-list{row-gap:0}
+  #products .product-list>.product{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);grid-row:span 5;row-gap:0;margin-bottom:12px}
+  #products .product>.product-symbol{grid-row:1;width:100%;align-self:start}
+  #products .product>.product-info{grid-row:2;margin-top:10px}
+  #products .product>.product-controls{grid-row:3;align-self:end;margin-top:11px}
+  #products .product>.box-add{grid-row:4;align-self:start;margin-top:7px}
+  #products .product>.quantity-note{grid-row:5;align-self:start;margin-top:7px}
 }
 @media(max-width:760px){
-  .cheese-promo{display:block;margin-bottom:12px;border-radius:16px}
-  .cheese-promo__copy{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;min-height:44px}
-  .cheese-promo__title{max-width:none;font-size:12px;line-height:1.3;letter-spacing:-.01em;color:var(--ink2)}
-  .cheese-promo__link{font-size:12px;white-space:nowrap;gap:5px}
-  .cheese-promo__link svg{width:16px;height:16px}
+  #products .product-name{font-size:15.5px!important}
+  #products .product-list>.product{margin-bottom:10px}
+  #products .product .product-meta{font-size:12px!important;gap:4px}
+  #products .product-meta>span{padding:3px 6px}
+  #products .product .quantity-note{font-size:12px!important}
+  #products .product .box-add{padding:0 6px;gap:4px}
 }
-@media(max-width:359px){.cheese-promo__title{max-width:122px}.cheese-promo__copy{padding:9px 11px}}
-@media(max-width:760px){.android-promo .cheese-promo__copy{padding-block:7px}}
-html[data-font=large] .cheese-promo__link{font-size:16px}
-@media(max-width:760px){html[data-font=large] .cheese-promo__copy{flex-wrap:wrap}html[data-font=large] .cheese-promo__title{font-size:14px}html[data-font=large] .cheese-promo__link{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.cheese-promo{transition:none}}
+@media(max-width:387px){
+  #products .product-name{font-size:15px!important}
+}
+@media(min-width:961px) and (max-width:1030px){
+  #products .product-list:not(.usual-list){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+  #products .product{padding:8px}
+  #products .product-name{font-size:15.5px!important}
+}
+@media(max-width:419px),(min-width:961px) and (max-width:1030px){
+  #products .product .box-add .bx-i{display:none}
+  #products .product .box-add{gap:2px;padding-inline:6px}
+  #products .product .box-add b{padding-inline:5px}
+}
+@media(min-width:761px){
+  #products .product .box-add{gap:4px;padding-inline:6px}
+  #products .product .box-add b{padding-inline:5px}
+}
+html[data-font=large] #products .product-name{font-size:18px!important}
+html[data-font=large] #products .product-meta{font-size:14px!important}
+html[data-font=large] #products .product .quantity-note{font-size:14px!important}
+/* Крупные кнопки и в боковой корзине, и при проверке. */
+.basket .mini-qty,.review-row .mini-qty{gap:3px;border-radius:14px;font-weight:700;max-width:100%}
+.basket .mini-qty button,.review-row .mini-qty button{width:44px;height:44px;min-width:40px;flex:none;background:var(--card);color:var(--head);border:1px solid var(--line);border-radius:12px}
+.basket .mini-qty button svg,.review-row .mini-qty button svg{width:21px;height:21px;stroke-width:2.25}
+.basket .mini-qty span,.review-row .mini-qty span{min-width:32px;overflow-wrap:anywhere;font-size:16px!important}
+.basket .remove,.review-row .remove{height:44px;width:44px;margin:0;align-self:flex-start;color:var(--bad);background:var(--bad-soft);border-radius:13px}
+.basket .remove svg,.review-row .remove svg{width:21px;height:21px;stroke-width:2.25}
+.basket .mini-qty button:hover,.review-row .mini-qty button:hover{background:var(--acc-soft);color:var(--acc)}
+.basket .remove:hover,.review-row .remove:hover{color:#fff;background:var(--bad)}
+.basket .basket-item-bottom{gap:5px;flex-wrap:wrap}
+.review-row .mini-qty{margin-top:9px}
+@media(max-width:420px){
+  .review-row{gap:8px}
+  .review-row .mini-qty{width:max-content;max-width:calc(100% + 43px)}
+}
+@media(max-width:354px){.review-row>.rb-img{display:none}}
 
-/* Карточки занимают одну ячейку, высоту задаёт самая высокая подпись. */
-.promo-carousel{position:relative;display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 18px;touch-action:pan-y}
-.promo-carousel .cheese-promo{grid-area:1/1;margin:0}
-.promo-carousel .cheese-promo[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
-.promo-carousel .cheese-promo__image{width:100%;aspect-ratio:1983/793;object-fit:contain}
-@media(max-width:760px){
-  .promo-carousel{margin-bottom:12px}
-  .promo-carousel .cheese-promo[hidden]{display:block!important}
-  .promo-carousel .android-promo{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
-  .promo-carousel .android-promo[hidden]{display:grid!important}
+
+/* Ссылки на приложение */
+.app-install .app-links .apk-link{flex:1.45;gap:6px}
+.app-install .app-links .store-link{flex:1}
+.app-install .app-links{flex-shrink:0}
+.app-intro b.app-wide{line-height:1.22}
+.showcase.news-folded .app-links a{flex:auto;padding-inline:12px}
+@media(max-width:960px){
+ .app-install .app-links a{flex:auto}
 }
-@media(prefers-reduced-motion:no-preference){.promo-carousel .cheese-promo:not([hidden]){animation:promo-appear .28s ease-out}
-  @keyframes promo-appear{from{opacity:.68}to{opacity:1}}}
+@media(max-width:478px){
+ .app-install .app-links{gap:6px}
+ .app-install{gap:6px}
+ .app-install .app-links a,.showcase.news-folded .app-links a{padding-inline:7px;font-size:13px;gap:4px}
+ .app-intro{gap:6px}
+ .app-intro img{width:32px;height:32px;border-radius:10px}
+}
+@media(max-width:429px){
+ .app-intro img{display:none}
+}
+@media(max-width:389px){
+ .app-install .app-links .apk-link [data-icon]{display:none}
+ .app-install .app-links .apk-link{gap:0}
+ .app-install .app-links a,.showcase.news-folded .app-links a{padding-inline:7px}
+}
+@media(max-width:354px){
+ .app-install{flex-direction:column;align-items:stretch;gap:7px}
+ .app-install .app-intro b.app-mobile,.app-install .app-intro small.app-mobile{display:inline;margin:0;font-size:13px}
+ .app-intro b.app-mobile:after{content:" "}
+ .app-intro{justify-content:center}
+ .app-install .app-links .apk-link [data-icon]{display:grid}
+ .app-install .app-links .apk-link{gap:5px}
+}
+/* Скачивание оригинальной фотографии */
+.psh{position:relative}
+.psh-img .photo-save,.psh-img .zb,.lb-bar .photo-save{width:44px;height:44px;display:grid;place-items:center;color:white;cursor:pointer;pointer-events:auto;flex:none;border-radius:13px;text-decoration:none}
+.psh-img .photo-save,.psh-img .zb{position:absolute;bottom:14px;right:14px;z-index:1;background:rgba(9,22,42,.67);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px #0002}
+.psh-img .photo-save{right:66px}
+.lb-bar .photo-save{background:#ffffff24}
+.photo-save svg,.psh-img .zb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+.photo-save:focus-visible,.psh-img .zb:focus-visible{outline:3px solid #fff;outline-offset:1px}
+@media(hover:hover){
+ .psh-img .photo-save:hover,.psh-img .zb:hover,.lb-bar .photo-save:hover{background:#184dcd}
+}
+/* Редактирование образца */
+.rb-top{align-items:center;justify-content:space-between;gap:6px}
+.rb-top .rb-chip{font-size:13.5px;padding-inline:12px;min-height:40px}
+.rb-row.rb-edit{display:grid;grid-template-columns:48px minmax(0,1fr) auto 44px;gap:10px;padding:12px}
+.rb-edit .rb-img{width:48px;height:64px}
+.rb-edit .rb-t b{font-size:15px;line-height:1.32;overflow-wrap:anywhere}
+.rb-edit .rb-t small{font-size:12.5px;color:var(--ink2)}
+.rb-edit .rb-q{gap:2px;padding:2px;border-radius:14px}
+.rb-edit .rb-q button,.rb-remove{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.rb-edit .rb-q button[data-action=rb-minus]{background:var(--card);border:1px solid var(--line)}
+.rb-edit .rb-q button svg,.rb-remove svg{width:20px;height:20px;stroke-width:2.25}
+.rb-edit .rb-q span{min-width:56px;font-size:16px}
+.rb-edit .rb-q span i{font-size:13px}
+.rb-remove{background:var(--bad-soft);color:var(--bad)}
+.rb-edit.off{opacity:1}
+.rb-edit.off .rb-img,.rb-edit.off .rb-t{opacity:.56}
+.rb-undo{display:block;min-height:44px;margin:4px auto;color:var(--acc);font-size:14px;font-weight:650}
+.rb-empty{padding:24px 12px 8px;text-align:center}
+.rb-empty b{color:var(--head);font-size:17px}
+.rb-empty p{color:var(--ink2);margin:6px 0}
+@media(hover:hover){.rb-remove:hover{background:var(--bad);color:#fff}}
+@media(max-width:600px){
+ .rb-row.rb-edit{grid-template-columns:48px minmax(0,1fr) 44px;grid-template-rows:auto auto;gap:9px 10px;padding:11px}
+ .rb-edit .rb-img{grid-row:1;align-self:start}
+ .rb-edit .rb-t{grid-row:1;grid-column:2}
+ .rb-edit .rb-remove{grid-row:1;grid-column:3;align-self:start}
+ .rb-edit .rb-q{grid-row:2;grid-column:2/4;justify-self:start}
+ .rb-edit .rb-t b{font-size:15.5px}
+}
+@media(max-width:370px){
+ .rb-top .rb-chip{font-size:12.5px;padding-inline:8px}
+ .rb-row.rb-edit{gap:8px;padding:9px;grid-template-columns:38px minmax(0,1fr) 44px}
+ .rb-edit .rb-img{width:38px;height:51px}
+ .rb-edit .rb-t b{font-size:14.5px}
+}

@@ -4,11 +4,23 @@
   var carousel = document.querySelector('.promo-carousel');
   if (!carousel) return;
 
-  var install = window.KMZPhone && carousel.querySelector('.android-promo');
-  if (install) install.remove();
+  var panel = carousel.closest('.news-panel');
+  var area = carousel.closest('.showcase');
+  var toggle = panel.querySelector('.news-toggle');
+  if (window.KMZPhone) {
+    var install = area.querySelector('.app-install');
+    if (install) install.remove();
+    area.classList.add('no-app');
+  }
   var slides = carousel.querySelectorAll('.cheese-promo');
   if (!slides.length) return;
 
+  var dots = carousel.querySelector('.news-dots');
+  var compact = false;
+  var over = false;
+  var manual = false;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var key = 'kmz_news_folded';
   var loaded = [];
   var current = 0;
   var navigation = 0;
@@ -64,16 +76,17 @@
 
   function schedule() {
     window.clearTimeout(timer);
-    if (document.hidden || keyboardFocus || touchStart || slides.length < 2) return;
-    var duration = Number(slides[current].getAttribute('data-duration-ms')) || 3000;
+    if (compact || reduced || over || manual || document.hidden || keyboardFocus || touchStart || slides.length < 2) return;
+    var duration = Number(slides[current].getAttribute('data-duration-ms')) || 6000;
     timer = window.setTimeout(function () { move(1, false); }, duration);
   }
 
   function show(index, focus) {
     current = index;
     for (var i = 0; i < slides.length; i++) slides[i].hidden = i !== current;
+    for (var j=0; j<dots.children.length; j++) dots.children[j].setAttribute('aria-pressed', String(j===current));
     if (focus) slides[current].focus();
-    if (!document.hidden && slides.length > 1) loadSlide((current + 1) % slides.length);
+    if (!compact && !document.hidden && slides.length > 1) loadSlide((current + 1) % slides.length);
     schedule();
   }
 
@@ -107,6 +120,7 @@
   });
   carousel.addEventListener('focusout', function () { keyboardFocus = false; schedule(); });
   carousel.addEventListener('keydown', function (event) {
+    if (compact) return;
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
     move(event.key === 'ArrowRight' ? 1 : -1, true);
@@ -140,6 +154,44 @@
     schedule();
   });
 
+  function fold(value, save) {
+    compact = value;
+    carousel.hidden = compact;
+    area.classList.toggle('news-folded', compact);
+    var label = compact ? 'Показать новинки' : 'Свернуть новинки';
+    toggle.setAttribute('aria-expanded', String(!compact));
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    if (save) {
+      try { localStorage.setItem(key, compact ? '1' : '0'); } catch (_) {}
+      navigation++;
+    }
+    if (!compact) show(current, false);
+    else window.clearTimeout(timer);
+  }
+  toggle.addEventListener('click', function(){ fold(!compact, true); });
+  carousel.addEventListener('mouseenter',function(){over=true;schedule();});
+  carousel.addEventListener('mouseleave',function(){over=false;schedule();});
+  Array.prototype.forEach.call(slides,function(slide,n){
+    var dot = document.createElement('button');
+    dot.type='button';
+    dot.setAttribute('aria-label',slide.querySelector('.news-title').textContent);
+    dot.setAttribute('aria-pressed', String(n===0));
+    dot.addEventListener('click',function(){
+      manual=true;
+      window.clearTimeout(timer);
+      var token=++navigation;
+      loadSlide(n).then(function(ok){
+        if (token!==navigation) return;
+        if (ok) show(n,false);
+        else { manual=false; move(1,false); }
+      });
+    });
+    dots.appendChild(dot);
+  });
+  var stored=false;
+  try { stored=localStorage.getItem(key)==='1'; } catch (_) {}
+  fold(stored,false);
   loadSlide(0).then(function (ready) {
     if (navigation) return;
     if (ready) show(0, false);
