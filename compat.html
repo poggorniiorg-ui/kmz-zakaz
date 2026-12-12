@@ -1711,8 +1711,8 @@ function editPoint(id, zone, fields) {
         zoneIcon('pin') + '<span>' + (z ? '<b>' + z.name + '</b><small>Приём ' + z.slots + ' до ' + z.end + ':00</small>' : 'Выберите направление') + '</span>' + zoneIcon('down') + '</button></div>' +
         (z ? nextLine(z) : '');
     var h = '<form id="point-form"><p id="point-error" class="error-text" role="alert" hidden></p>' +
-        field('Название магазина или ИП', 'pointName', values.name, 240, 'required autocomplete="organization" placeholder="Например, Магазин «Рассвет»"') +
-        field('Адрес доставки', 'pointAddress', values.addr, 240, 'required autocomplete="street-address" placeholder="Населённый пункт, улица, дом"') +
+        field('ИП или название организации', 'pointName', values.name, 240, 'required autocomplete="organization" placeholder="Например, ИП Иванов или ООО «Рассвет»"') +
+        field('Адрес торговой точки', 'pointAddress', values.addr, 240, 'required autocomplete="street-address" placeholder="Населённый пункт, улица, номер дома"') +
         selector +
         field('Телефон <small>необязательно</small>', 'pointPhone', values.phone, 40, 'type="tel" autocomplete="tel" placeholder="+7"') +
         '</form><p class="ka-savehint">Запомним магазин и направление на этом устройстве.</p>';
@@ -1756,7 +1756,7 @@ function savePoint() {
     var z = areaPending ? AZ.get(areaPending) : null;
     function invalid(message, field) { var err = $('#point-error'); err.hidden = false; err.textContent = message; field.focus(); }
     if (!name || !addr)
-        return invalid('Укажите название магазина и адрес.', !name ? f.pointName : f.pointAddress);
+        return invalid('Укажите ИП или название организации и адрес торговой точки.', !name ? f.pointName : f.pointAddress);
     if (phone && !/^[+\d()\s-]{7,40}$/.test(phone))
         return invalid('Проверьте номер телефона.', f.pointPhone);
     if (!z) {
