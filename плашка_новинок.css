@@ -347,3 +347,127 @@ html[data-font=large] #products .product .quantity-note{font-size:14px!important
 @media(max-width:340px){
  #point-form input[name="pointName"],#point-form input[name="pointAddress"]{padding-inline:9px}
 }
+
+/* Единая витрина: у каждого фото свой свет и продолжение поверхности. */
+.showcase:not(.news-folded) .news-panel{
+  border:0; width:100%; align-self:center; container-type:inline-size;
+  background:#e5d1be;
+}
+.showcase:not(.news-folded) .promo-carousel{height:auto}
+.showcase .promo-carousel{--photo:min(61%,410px)}
+.showcase .promo-carousel .cheese-promo{
+  --wall:linear-gradient(#cbb2a1,#c7ad9c 40%,#bfa594 60%,#b69984 64%,#d9b9a3 66%,#947360 70%,#92725f 73%,#d2af98 77.5%,#a8836b 79.5%,#87674f 86%,#b7927c 87.5%,#cea990 95%,#ba9985);
+  --sun:rgba(255,233,197,.88);
+  --shade:rgba(134,75,39,.15);
+  --ink-promo:#422414;
+  --button-promo:#603419;
+  --spot:radial-gradient(ellipse at 73% 30%,#fff0dc 0%,#f5debeaa 42%,transparent 75%);
+  display:grid; position:relative; align-items:stretch;
+  grid-template-columns:var(--photo) minmax(0,1fr);
+  min-height:0; height:auto; width:100%; overflow:hidden;
+  background:var(--wall); color:var(--ink-promo)
+}
+.showcase .cheese-promo[data-category="tverdye"]{
+  --wall:linear-gradient(#e5dfdf,#e4dddb 42%,#ded5d1 60%,#e8ddd9 63%,#bfa99b 65%,#ae9b8d 79%,#d6c9bf 82%,#cfc2b9);
+  --sun:rgba(255,242,219,.8); --shade:rgba(139,94,53,.14);
+  --spot:radial-gradient(ellipse at 66% 25%,#fff7e9,#f0e4d4aa 43%,transparent 72%);
+  --ink-promo:#362213; --button-promo:#503221
+}
+.showcase .cheese-promo[data-category="namazki"]{
+  --wall:linear-gradient(178deg,#d7955e 0%,#f4bb88 17%,#efb17c 30%,#d49669 53%,#d18c5e 66%,#a3683d 78%,#a56539 89%,#b67d50 100%);
+  --sun:rgba(255,220,173,.87); --shade:rgba(143,63,6,.16);
+  --spot:radial-gradient(ellipse at 63% 28%,#ffebc9,#f6cb9ab8 43%,transparent 77%);
+  --ink-promo:#481b0f; --button-promo:#762817
+}
+.showcase .promo-carousel .cheese-promo__media{display:block; align-self:center; position:relative; z-index:1; min-width:0;
+  -webkit-mask-image:linear-gradient(to right,#000 97.3%,transparent);
+  mask-image:linear-gradient(to right,#000 97.3%,transparent)
+}
+.showcase .promo-carousel .cheese-promo__image{
+  position:static;display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:contain;object-position:center
+}
+.showcase .promo-carousel .cheese-promo__copy{
+  position:relative; padding:0 6px 13px; min-width:0;align-items:center;justify-content:center;
+  text-align:center;gap:10px;isolation:isolate;line-height:1;
+}
+.cheese-promo__copy:before,.cheese-promo__copy:after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
+}
+.cheese-promo__copy:before{
+  background:var(--spot),linear-gradient(95deg,transparent,var(--sun) 47%,var(--sun) 66%,transparent 142%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);
+  mask-image:linear-gradient(90deg,transparent,#000 30%)
+}
+.cheese-promo__copy:after{
+  background:linear-gradient(123deg,transparent 16%,var(--shade) 24%,transparent 30%,transparent 62%,var(--shade) 69%,transparent 74%,#fff5d957 78%,transparent 82%,var(--shade) 89%,transparent 93%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 95%);
+  mask-image:linear-gradient(90deg,transparent,#000 95%)
+}
+.showcase .promo-carousel .cheese-promo__title{
+  color:var(--ink-promo);font:600 24px/1.02 Georgia,'Times New Roman',serif;
+  font-size:clamp(18px,3.55cqw,28px);letter-spacing:-.025em;
+  text-wrap:balance;max-width:93%;text-shadow:0 1px 1px #fff7e57d
+}
+.showcase .news-panel .cheese-promo__title>span{font-family:Georgia,"Times New Roman",serif!important}
+.showcase .promo-carousel .cheese-promo__link{
+  border-radius:100px;padding:7px 15px;gap:9px;font-size:13px;font-weight:600;
+  color:#fff9f0;background:var(--button-promo);box-shadow:0 3px 8px #33170420,inset 0 1px #ffffff24;
+  transition:background .16s
+}
+.showcase .cheese-promo__link [data-icon]{display:flex}
+.showcase .cheese-promo__link svg{color:#ffe3b8;width:17px;height:17px}
+.showcase .cheese-promo:hover .cheese-promo__link{background:#331b10}
+.showcase:not(.news-folded) .news-toggle{right:3px;top:3px;width:32px;height:32px;color:#4d301e}
+.showcase:not(.news-folded) .news-toggle [data-icon]{width:25px;height:25px;background:#fff9ec85}
+.showcase:not(.news-folded) .news-toggle svg{width:18px;height:18px}
+.showcase .promo-carousel .news-dots{left:calc((100% + var(--photo)) / 2);bottom:1px;transform:translateX(-50%);z-index:1}
+.showcase .promo-carousel .news-dots button{width:26px;height:26px}
+.showcase .promo-carousel .news-dots button:before{width:6px;height:6px;background:#4b2b194d}
+.showcase .promo-carousel .news-dots button[aria-pressed=true]:before{width:17px;background:#502d19}
+@media(min-width:961px) and (max-width:1240px){.showcase .promo-carousel{--photo:min(61%,364px)}}
+@media(max-width:650px){
+ .showcase .promo-carousel{--photo:min(61%,calc(100% - 112px))}
+}
+@media(min-width:961px) and (max-width:1148px){
+ .showcase .promo-carousel{--photo:min(65%,344px)}
+ .showcase:not(.news-folded) .app-install{gap:6px;padding-block:7px}
+ .showcase:not(.news-folded) .app-intro img{height:32px;width:32px;border-radius:9px}
+}
+@media(max-width:590px),(min-width:961px) and (max-width:1120px){
+ .showcase .promo-carousel .cheese-promo__title{font-size:17px}
+ .showcase .promo-carousel .cheese-promo__copy{padding:0 0 10px;gap:4px}
+ .showcase .promo-carousel .cheese-promo__link{padding:4px 10px;font-size:12px}
+}
+@container(max-width:570px){
+ .showcase .promo-carousel .news-title{display:none}
+ .showcase .promo-carousel .news-short{display:block}
+ .showcase .promo-carousel .cheese-promo__title{font-size:clamp(16px,5.1cqw,25px);max-width:100%}
+ .showcase .promo-carousel .cheese-promo__copy{padding:4px 1px 13px;gap:6px}
+ .showcase .promo-carousel .cheese-promo__link{padding:5px 12px;font-size:12px;gap:6px}
+ .showcase .promo-carousel .cheese-promo__link svg{width:15px;height:15px}
+ .showcase .promo-carousel .news-dots button{height:24px;width:25px}
+ .showcase .promo-carousel .news-dots button:before{width:5px;height:5px}
+ .showcase .promo-carousel .news-dots button[aria-pressed=true]:before{width:14px}
+ .showcase:not(.news-folded) .news-toggle{right:0;top:0;width:28px;height:28px}
+ .showcase:not(.news-folded) .news-toggle [data-icon]{width:20px;height:20px}
+ .showcase:not(.news-folded) .news-toggle svg{width:16px;height:16px}
+}
+@container(max-width:399px){
+ .showcase .promo-carousel .cheese-promo__copy{padding:4px 0 12px;gap:5px}
+ .showcase .promo-carousel .cheese-promo__link{padding:4px 10px;font-size:11.5px;gap:5px}
+ .showcase .promo-carousel .news-dots{bottom:0}
+ .showcase .promo-carousel .news-dots button{height:22px;width:24px}
+ .showcase:not(.news-folded) .news-toggle{align-items:flex-start;justify-content:flex-end;padding:3px}
+ .showcase:not(.news-folded) .news-toggle [data-icon]{width:17px;height:17px}
+}
+@container(max-width:326px){
+ .showcase .promo-carousel .cheese-promo__copy{padding:0 0 11px;gap:3px}
+ .showcase .promo-carousel .cheese-promo__title{font-size:16px}
+ .showcase .promo-carousel .cheese-promo__link{padding:3px 10px;font-size:11px}
+ .showcase .promo-carousel .cheese-promo__link svg{width:13px;height:13px}
+ .showcase .promo-carousel .news-dots button{height:19px;width:24px}
+}
+@container(min-width:571px) and (max-width:624px){
+ .showcase .promo-carousel .cheese-promo__title{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.showcase .news-panel *{transition:none!important}}
