@@ -226,7 +226,7 @@ body.exchange-mode #products .product.selected{background:var(--ex-soft)!importa
   #products .product-name{font-size:15.5px!important}
 }
 @media(max-width:419px),(min-width:961px) and (max-width:1030px){
-  #products .product .box-add .bx-i{display:none}
+
   #products .product .box-add{gap:2px;padding-inline:6px}
   #products .product .box-add b{padding-inline:5px}
 }
@@ -471,3 +471,48 @@ html[data-font=large] #products .product .quantity-note{font-size:14px!important
  .showcase .promo-carousel .cheese-promo__title{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){.showcase .news-panel *{transition:none!important}}
+
+/* Сохраняем значок коробки и количество даже в двух узких колонках. */
+@media(max-width:419px),(min-width:961px) and (max-width:1030px){
+  #products .product .box-add{
+    padding-inline:4px;gap:3px;min-height:36px;height:auto;
+    flex-wrap:wrap;justify-content:center;align-content:center;container-type:inline-size
+  }
+  #products .product .box-add .bx-i{flex:none;font-size:14px}
+  #products .product .box-add .bx-t{flex:1 0 auto}
+  #products .product .box-add b{padding-inline:4px}
+  @container (max-width:134px){
+    #products .product .box-add .bx-i{font-size:13px}
+    #products .product .box-add .bx-t,#products .product .box-add b{font-size:11.5px}
+    #products .product .box-add b{padding-inline:3px}
+  }
+  @container (max-width:120px){
+    #products .product .box-add .bx-i{font-size:12px}
+    #products .product .box-add .bx-t{letter-spacing:-.025em}
+    #products .product .box-add b{padding-inline:2px}
+  }
+}
+@media(max-width:345px){
+  #products .product .box-add{gap:1px;padding-inline:2px}
+}
+/* Вес в заказе указывается в килограммах. */
+.product-min span{text-wrap:balance}
+@media(max-width:419px),(min-width:961px) and (max-width:1030px){
+  #products .product-min{gap:4px;padding-inline:5px;font-size:12px}
+}
+
+/* Подтверждение передачи оформляется только по ответу клиента. */
+#modal[data-view="sent"]{max-width:480px}
+#modal[data-view="sent"] #modal-foot{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#modal[data-view="sent"] #modal-foot button{min-height:48px;margin:0;white-space:normal;line-height:1.25}
+#modal[data-view="sent"] #modal-title{font-size:clamp(21px,5.8vw,27px);line-height:1.16}
+.receipt-info{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.receipt-info strong{display:block;color:var(--head);font-size:18px;line-height:1.3}
+.receipt-info div span{font-size:14px;color:var(--ink2);line-height:1.45}
+.receipt-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:var(--acc-soft);color:var(--acc)}
+.receipt-icon svg{width:24px;height:24px}
+.receipt-facts{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;padding:12px 13px;margin:15px 0;background:var(--acc-soft);color:var(--acc);font-size:14px;font-weight:650;border-radius:14px}
+#modal .receipt-hint{margin:0 0 8px;color:var(--head);line-height:1.4;font-weight:600}
+#modal .receipt-note{color:var(--ink2);font-size:14px;line-height:1.45;margin:0 0 10px}
+.receipt-copy summary{cursor:pointer;color:var(--acc);padding:10px 0;font-weight:650}
+.receipt-copy pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.45}
