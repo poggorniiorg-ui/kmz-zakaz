@@ -516,3 +516,12 @@ html[data-font=large] #products .product .quantity-note{font-size:14px!important
 #modal .receipt-note{color:var(--ink2);font-size:14px;line-height:1.45;margin:0 0 10px}
 .receipt-copy summary{cursor:pointer;color:var(--acc);padding:10px 0;font-weight:650}
 .receipt-copy pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.45}
+
+.showcase .cheese-promo[data-category="slivki"]{--wall:linear-gradient(#bfa494,#c2a694 16%,#c0a08b 35%,#bc9981 42.4%,#d2b19a 46%,#d7b8a1 50%,#ddbba2 65%,#e0c0aa 76%,#9e7c67 80%,#a07d67 85%,#d8bba7 94%,#d3b49e);--sun:rgba(255,237,214,.91);--shade:rgba(124,70,36,.116);--spot:radial-gradient(ellipse at 69% 34%,#fff6ea 0%,#f9e9d5c9 41%,transparent 74%);--ink-promo:#422413;--button-promo:#603419}
+
+/* В маленьком круге оставляем видимыми и крышку, и низ пачки. */
+[data-category="slivki"] .sw.ci.ph{background:#e9d8c7!important;overflow:hidden;padding:0;display:block!important}
+[data-category="slivki"] .sw.ci.ph img,.rb-img img[src*="/milkavita-"],.sg-img img[src*="/milkavita-"]{display:block;width:100%;height:100%;object-fit:contain;background:#e9d8c7}
+.showcase .promo-carousel .news-dots .news-play:before{box-sizing:border-box;border-inline:3px solid currentColor;width:9px;height:10px;border-radius:1px;color:#603419;background:none;transition:none}
+.showcase .promo-carousel .news-dots .news-play[data-paused=true]:before{width:0;height:0;border:5px solid transparent;border-right:0;border-left:8px solid currentColor}
+@container(max-width:340px){.showcase .promo-carousel .news-dots button{width:22px}}

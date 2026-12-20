@@ -17,9 +17,9 @@
 
   var dots = carousel.querySelector('.news-dots');
   var compact = false;
-  var over = false;
-  var manual = false;
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A slide change is instant. Motion effects stay off in reduced-motion mode.
+  var paused = false;
+  var play = document.createElement('button');
   var key = 'kmz_news_folded';
   var loaded = [];
   var current = 0;
@@ -76,15 +76,15 @@
 
   function schedule() {
     window.clearTimeout(timer);
-    if (compact || reduced || over || manual || document.hidden || keyboardFocus || touchStart || slides.length < 2) return;
-    var duration = Number(slides[current].getAttribute('data-duration-ms')) || 6000;
+    if (compact || paused || document.hidden || keyboardFocus || touchStart || slides.length < 2) return;
+    var duration = Number(slides[current].getAttribute('data-duration-ms')) || 3000;
     timer = window.setTimeout(function () { move(1, false); }, duration);
   }
 
   function show(index, focus) {
     current = index;
     for (var i = 0; i < slides.length; i++) slides[i].hidden = i !== current;
-    for (var j=0; j<dots.children.length; j++) dots.children[j].setAttribute('aria-pressed', String(j===current));
+    for (var j=0; j<slides.length; j++) dots.children[j].setAttribute('aria-pressed', String(j===current));
     if (focus) slides[current].focus();
     if (!compact && !document.hidden && slides.length > 1) loadSlide((current + 1) % slides.length);
     schedule();
@@ -113,7 +113,7 @@
 
   carousel.addEventListener('focusin', function (event) {
     if (window.CSS && CSS.supports('selector(:focus-visible)')) {
-      keyboardFocus = event.target.matches(':focus-visible');
+      keyboardFocus = event.target !== play && event.target.matches(':focus-visible');
       if (keyboardFocus) navigation++;
       schedule();
     }
@@ -170,25 +170,46 @@
     else window.clearTimeout(timer);
   }
   toggle.addEventListener('click', function(){ fold(!compact, true); });
-  carousel.addEventListener('mouseenter',function(){over=true;schedule();});
-  carousel.addEventListener('mouseleave',function(){over=false;schedule();});
+  // Mouse hover must not stop rotation. The slide remains stable during a press.
+  var pressing = false;
+  carousel.addEventListener('mousedown',function(){pressing=true;window.clearTimeout(timer);});
+  function release(){if(pressing){pressing=false;schedule();}}
+  window.addEventListener('mouseup',release);
+  window.addEventListener('blur',release);
   Array.prototype.forEach.call(slides,function(slide,n){
     var dot = document.createElement('button');
     dot.type='button';
     dot.setAttribute('aria-label',slide.querySelector('.news-title').textContent);
     dot.setAttribute('aria-pressed', String(n===0));
     dot.addEventListener('click',function(){
-      manual=true;
       window.clearTimeout(timer);
       var token=++navigation;
       loadSlide(n).then(function(ok){
         if (token!==navigation) return;
         if (ok) show(n,false);
-        else { manual=false; move(1,false); }
+        else move(1,false);
       });
     });
     dots.appendChild(dot);
   });
+  function updatePlay(){
+    var label=paused?'Включить автолистание':'Приостановить автолистание';
+    play.setAttribute('aria-label',label);
+    play.setAttribute('data-paused',String(paused));
+    play.title=label;
+  }
+  if(slides.length>1){
+    play.type='button';
+    play.className='news-play';
+    updatePlay();
+    play.addEventListener('click',function(){
+      paused=!paused;
+      navigation++;
+      updatePlay();
+      schedule();
+    });
+    dots.appendChild(play);
+  }
   var stored=false;
   try { stored=localStorage.getItem(key)==='1'; } catch (_) {}
   fold(stored,false);
