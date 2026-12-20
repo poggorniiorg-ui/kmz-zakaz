@@ -2624,17 +2624,21 @@ if(a==='history'){openHistory();return;}if(a==='addon'){closeModal();mode='order
  const orders=n=>plural(n,'заявка','заявки','заявок'), accus=n=>plural(n,'заявку','заявки','заявок'), positions=n=>plural(n,'позиция','позиции','позиций');
  let skip=new Set(), focus=a.state.activeId, expanded=false, fromHome=false, dialog=null;
  try{skip=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...skip]));localStorage.setItem(KEY+'_day',K.dateKey(Date.now()))}catch(e){}};
+ let approved=new Map();
+ try{approved=new Map(JSON.parse(localStorage.getItem(KEY+'_confirmed')||'[]'))}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...skip]));localStorage.setItem(KEY+'_confirmed',JSON.stringify([...approved]))}catch(e){}};
  const shops=()=>a.state.points.filter(p=>p.area===K.area().id);
- const draft=p=>a.state.drafts[p.id]||K.draft(null), count=p=>K.count(draft(p)), ready=()=>shops().filter(count), picked=()=>ready().filter(p=>!skip.has(p.id));
+ const draft=p=>a.state.drafts[p.id]||K.draft(null), count=p=>K.count(draft(p)), ready=()=>shops().filter(count), picked=()=>ready().filter(included);
  const past=p=>(a.state.histories[p.id]||[]).some(h=>h.delivery&&h.delivery.key===K.delivery().key);
  const lookup=id=>shops().find(p=>p.id===id);
  const compact=()=>matchMedia('(max-width: 820px)').matches;
  const enabled=()=>!!a.state.selectedArea&&!!a.point&&shops().length>1;
- const old=p=>{const d=draft(p),t=d.updatedAt||d.startedAt;return count(p)&&(!t||K.dateKey(t)!==K.dateKey(Date.now()))};
- if(enabled()){
-   let day='';try{day=localStorage.getItem(KEY+'_day')}catch(e){}
-   if(day!==K.dateKey(Date.now()))for(const p of shops())if(old(p))skip.add(p.id);
+ const old=p=>{const d=draft(p),t=d.startedAt||d.updatedAt;return count(p)&&(!t||K.dateKey(t)!==K.dateKey(Date.now()))};
+ const today=p=>K.dateKey(Date.now())+'|'+(draft(p).startedAt||0);
+ function included(p){return !skip.has(p.id)&&(!old(p)||approved.get(p.id)===today(p))}
+ function choose(p,on){
+   if(on)skip.delete(p.id);else skip.add(p.id);
+   if(on&&old(p))approved.set(p.id,today(p));else approved.delete(p.id);
  }
  const head=()=>'<header class="af-head"><div class="af-width"><div class="af-logo"><img src="img/a682cd8208.png" width="38" height="38" alt=""><b>КМЗ №1</b></div><div class="af-tools">'+btn('return',I('bag')+'В каталог','af-reset')+'</div></div></header>';
  function issue(p){
@@ -2694,7 +2698,7 @@ if(a==='history'){openHistory();return;}if(a==='addon'){closeModal();mode='order
      '</section>';
  }
  function shopRow(p){
-   const n=count(p),on=focus===p.id&&(!compact()||expanded),sel=n&&!skip.has(p.id);
+   const n=count(p),on=focus===p.id&&(!compact()||expanded),sel=n&&included(p);
    const cb=n?btn('select',sel?I('check'):'','af-box'+(sel?' af-marked':''),p.id,'role="checkbox" aria-checked="'+!!sel+'" aria-label="Включить '+E(p.addr)+'"'):'<span class="af-box af-off">'+I('shop')+'</span>';
    const status=n?(issue(p)?'Проверить':sel?(past(p)?'Добавка · ':'')+n+' поз.':old(p)?'Старый черновик':'Отложено'):(past(p)?'Готово':'Собрать');
    return '<div class="af-rowbox'+(on?' af-on':'')+'"><div class="af-row">'+cb+
@@ -2790,7 +2794,7 @@ if(a==='history'){openHistory();return;}if(a==='addon'){closeModal();mode='order
  }
  function review(p){
    const {rows,dv}=p.batch;
-   const older=rows.some(o=>old(o.point)||(o.startedAt&&K.dateKey(o.startedAt)!==K.dateKey(Date.now())));
+   const older=rows.some(o=>old(o.point));
    const warning= (dv.late?'<div class="notice warning">Приём заявок на эту дату завершён. Уточните доставку у торгового представителя.</div>':'')+
      (older?'<div class="notice warning">Есть черновики за прошлые дни. Проверьте количество и дату.</div>':'');
    const body=warning+'<p class="km-group-intro">Одно сообщение на '+dv.short+' · '+E(dv.city)+'. Проверьте каждый адрес, затем выберите чат с торговым представителем.</p>'+
@@ -2833,7 +2837,7 @@ if(a==='history'){openHistory();return;}if(a==='addon'){closeModal();mode='order
        else changed++;
      }
    },true))return a.toast('Не удалось сохранить историю. Корзины не очищены.');
-   for(const o of p.batch.rows)skip.delete(o.point.id);save();
+   for(const o of p.batch.rows){skip.delete(o.point.id);approved.delete(o.point.id)}save();
    preview=null;mode='order';expanded=false;
    a.closeModal();a.renderAll();home();
    try{if(window.KMZPhone&&window.KMZPhone.recordHandoff)window.KMZPhone.recordHandoff(p.delivery.key)}catch(e){}
@@ -2856,7 +2860,7 @@ if(a==='history'){openHistory();return;}if(a==='addon'){closeModal();mode='order
    if(!a.commit(s=>ids.forEach(id=>{
      const d=s.drafts[id];d.order=K.clone(draft(src).order);a.touchDraft(d);
    }),true))return warn('Обновите страницу и попробуйте ещё раз.');
-   ids.forEach(id=>skip.delete(id));save();focus=ids[0];expanded=true;a.renderAll();draw();
+   ids.forEach(id=>choose(lookup(id),true));save();focus=ids[0];expanded=true;a.renderAll();draw();
    scrollActive();a.toast('Товары скопированы. Количество меняется отдельно.');
  }
  function scrollActive(){
@@ -2871,7 +2875,7 @@ if(a==='history'){openHistory();return;}if(a==='addon'){closeModal();mode='order
    if(parsed.error)return warn(parsed.error);
    if(plus&&(it.unavailable||(window.kmzOut&&window.kmzOut(it))))return warn('Товар временно недоступен.');
    if(!a.commit(s=>{const cart=s.drafts[p.id];if(parsed.qty)cart[mode][key].qty=parsed.qty;else delete cart[mode][key];a.touchDraft(cart)}))return;
-   if(!count(p)){skip.delete(p.id);save()}
+   if(!count(p)){skip.delete(p.id);approved.delete(p.id);save()}
    const top=scrollY;a.renderAll();draw();window.scrollTo(0,top);
  }
  function handler(e){
@@ -2884,8 +2888,8 @@ if(a==='history'){openHistory();return;}if(a==='addon'){closeModal();mode='order
     case 'catalog':full(p);return;
     case 'history':{if(!full(p))return;const b=document.querySelector('[data-action=history]');if(b)b.click();return;}
     case 'checkone':if(full(p))a.openCart();return;
-    case 'select':if(!p||!count(p))return;skip.has(id)?skip.delete(id):skip.add(id);save();draw();return;
-    case 'every':{const all=picked().length===ready().length;for(const x of ready())all?skip.add(x.id):skip.delete(x.id);save();draw();return;}
+    case 'select':if(!p||!count(p))return;choose(p,!included(p));save();draw();return;
+    case 'every':{const all=picked().length===ready().length;for(const x of ready())choose(x,!all);save();draw();return;}
     case 'add':case 'edit':{
       const current=p||lookup(focus)||shops()[0];
       if(current){if(!full(current))return;}else shell(false);
