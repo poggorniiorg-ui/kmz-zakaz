@@ -1300,18 +1300,7 @@ body:has(.km-choose:not([hidden])) #tabbar{visibility:hidden!important}
     };
     var zones = Object.keys(territories).map(function (k) { return territories[k]; }), guests = zones.map(function (z) { return z.guest; });
     var areaId = function (id) { return typeof id === 'string' && Object.prototype.hasOwnProperty.call(territories, id) ? id : ''; };
-    // Краснодар. Приём 27–28 декабря по Москве, доставка с обменом 29.12.2026.
-    var dec29 = __assign({}, territories.krasnodar, {
-      order: [1], ship: [2], exchange: [2], slots: 'Пн, 28.12',
-      days: 'Вторник, 29.12', swaps: 'Вторник, 29.12'
-    });
-    var decStart = Date.parse('2026-12-27T00:00:00+03:00');
-    var decEnd = Date.parse('2026-12-29T00:00:00+03:00');
-    function get(id, ts) {
-      var zone = territories[areaId(id)] || territories.krasnodar;
-      if (ts === undefined) ts = Date.now();
-      return zone.id === 'krasnodar' && ts >= decStart && ts < decEnd ? dec29 : zone;
-    }
+    var get = function (id) { return territories[areaId(id)] || territories.krasnodar; };
     var pad = function (v) { return String(v).padStart(2, '0'); };
     var days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
     var when = ['в воскресенье', 'в понедельник', 'во вторник', 'в среду', 'в четверг', 'в пятницу', 'в субботу'];
@@ -1319,11 +1308,9 @@ body:has(.km-choose:not([hidden])) #tabbar{visibility:hidden!important}
     var hour = 3600000, day = 24 * hour;
     function schedule(id, ts) {
         if (ts === void 0) { ts = Date.now(); }
-        var z = get(id, ts), midnight = Math.floor((ts + 3 * hour) / day) * day;
+        var z = get(id), midnight = Math.floor((ts + 3 * hour) / day) * day;
         for (var ahead = 0; ahead <= 7; ahead++) {
             var date = midnight + ahead * day, w = new Date(date).getUTCDay();
-            // После вторника в этом году отгрузок по Краснодару больше нет.
-            if (z.id === 'krasnodar' && date === Date.UTC(2026, 11, 29)) continue;
             if (!z.order.includes(w))
                 continue;
             var start = date - 3 * hour, deadline = date + (z.end - 3) * hour;
@@ -1340,8 +1327,7 @@ body:has(.km-choose:not([hidden])) #tabbar{visibility:hidden!important}
     }
     function regionOf(s) {
         var pt = s.points.find(function (p) { return p.id === s.activeId; });
-        var zone = pt || zones.find(function (z) { return z.guest === s.activeId; });
-        return get(pt ? pt.area : zone && zone.id);
+        return pt ? get(pt.area) : zones.find(function (z) { return z.guest === s.activeId; }) || territories.krasnodar;
     }
     function guestStars(s, g) { return g === 'guest' ? s.favorites : s.guestFavorites[g]; }
     function stars(s) {
@@ -1845,7 +1831,7 @@ function renderDelivery() {
     renderWeek(d);
     var week = $('#dweek');
     if (z.ship.length === 1) {
-        week.innerHTML = '<div class="km-summary"><span>' + zoneIcon('exchange') + (z.ship[0] === 2 ? 'Обмен во вторник' : 'Обмен в пятницу') + '</span></div>';
+        week.innerHTML = '<div class="km-summary"><span>' + zoneIcon('exchange') + 'Обмен в пятницу</span></div>';
     }
     renderRepeat();
 }
@@ -1897,7 +1883,6 @@ function showArea() {
     $('#km-city-label').textContent = 'Доставка · ' + z.name;
 }
 function zoneRows(z) {
-    z = AZ.get(z.id);
     return '<span class="ka-line">' + zoneIcon('clock') + '<span>Приём заявок</span><strong>' + z.slots + ' <b>до ' + z.end + ':00</b></strong></span>' +
         '<span class="ka-line">' + zoneIcon('truck') + '<span>Доставка</span><strong>' + z.days + '</strong></span>' +
         '<span class="ka-line">' + zoneIcon('exchange') + '<span>Обмен</span><strong>' + z.swaps + '</strong></span>';
